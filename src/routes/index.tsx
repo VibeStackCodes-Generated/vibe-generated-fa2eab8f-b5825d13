@@ -1,5 +1,19 @@
 import { createBrowserRouter } from 'react-router-dom'
+import { lazy } from 'react'
 import App from '@/App'
+
+// Lazy load pages for code splitting
+const ComponentLibrary = lazy(() =>
+  import('@/pages/ComponentLibrary').then((module) => ({
+    default: module.ComponentLibrary,
+  }))
+)
+
+const FormExample = lazy(() =>
+  import('@/pages/FormExample').then((module) => ({
+    default: module.FormExample,
+  }))
+)
 
 /**
  * Get basename dynamically from window location or environment
@@ -51,10 +65,31 @@ export const router = createBrowserRouter(
         {
           index: true,
           element: (
-            <div className="flex min-h-screen items-center justify-center">
-              <p className="text-muted-foreground">Start building your app</p>
+            <div className="flex min-h-screen items-center justify-center flex-col gap-8">
+              <div className="text-center">
+                <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-50 mb-4">
+                  Welcome to the Component Library
+                </h1>
+                <p className="text-gray-600 dark:text-gray-400 mb-8">
+                  Explore our reusable UI components
+                </p>
+              </div>
+              <a
+                href="/components"
+                className="rounded-lg bg-[#5200ff] px-6 py-3 text-white font-medium hover:bg-[#4a00e8] transition-all duration-200"
+              >
+                View Component Library →
+              </a>
             </div>
           ),
+        },
+        {
+          path: 'components',
+          element: <ComponentLibrary />,
+        },
+        {
+          path: 'form-example',
+          element: <FormExample />,
         },
       ],
     },
